@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>心脏病知识库 - 心脏健康科普平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #e11d48;
+            --primary-light: #f43f5e;
+            --secondary: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #dc2626;
+            --light-bg: #fafafa;
+            --white: #ffffff;
+            --dark-text: #1f2937;
+            --muted-text: #6b7280;
+            --border: #e5e7eb;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* 导航栏 */
+        nav {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .nav-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--white);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--muted-text);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        /* 容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* 英雄区 */
+        .hero {
+            background: linear-gradient(135deg, #fef2f2 0%, #fef2f2 100%);
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .hero-content {
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            color: var(--dark-text);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--muted-text);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .search-box {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.1);
+        }
+
+        .search-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .search-btn:hover {
+            background: var(--primary-light);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* 快速导航 */
+        .quick-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .quick-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .quick-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+
+        .quick-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .quick-card h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark-text);
+        }
+
+        .quick-card p {
+            font-size: 0.85rem;
+            color: var(--muted-text);
+        }
+
+        /* 主内容区 */
+        main {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .content-section {
+            background: var(--white);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--dark-text);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title-icon {
+            font-size: 1.75rem;
+        }
+
+        .subsection {
+            margin-bottom: 2rem;
+        }
+
+        .subsection h3 {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .subsection p {
+            color: var(--muted-text);
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        /* 列表样式 */
+        .symptom-list,
+        .risk-list,
+        .prevention-list,
+        .treatment-list {
+            list-style: none;
+        }
+
+        .symptom-list li,
+        .risk-list li,
+        .prevention-list li,
+        .treatment-list li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--muted-text);
+            line-height: 1.8;
+        }
+
+        .symptom-list li::before {
+            content: '⚠️';
+            position: absolute;
+            left: 0;
+        }
+
+        .risk-list li::before {
+            content: '⚡';
+            position: absolute;
+            left: 0;
+        }
+
+        .prevention-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .treatment-list li::before {
+            content: '💊';
+            position: absolute;
+            left: 0;
+        }
+
+        /* 警告盒 */
+        .alert {
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 4px solid;
+        }
+
+        .alert-danger {
+            background: rgba(220, 38, 38, 0.05);
+            border-left-color: var(--danger);
+        }
+
+        .alert-danger strong {
+            color: var(--danger);
+        }
+
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.05);
+            border-left-color: var(--warning);
+        }
+
+        .alert-warning strong {
+            color: var(--warning);
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.05);
+            border-left-color: var(--success);
+        }
+
+        .alert-success strong {
+            color: var(--success);
+        }
+
+        /* 统计卡片 */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #fef2f2, #fef9f3);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--muted-text);
+            font-weight: 500;
+        }
+
+        /* 对比表格 */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #fef2f2, #fef9f3);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--dark-text);
+            border-bottom: 2px solid var(--border);
+        }
+
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--muted-text);
+        }
+
+        .comparison-table tr:hover {
+            background: rgba(225, 29, 72, 0.02);
+        }
+
+        /* 侧边栏 */
+        .sidebar {
+            position: sticky;
+            top: 80px;
+            height: fit-content;
+        }
+
+        .sidebar-card {
+            background: var(--white);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .sidebar-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--dark-text);
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .sidebar-list {
+            list-style: none;
+        }
+
+        .sidebar-list li {
+            margin-bottom: 0.75rem;
+        }
+
+        .sidebar-list a {
+            color: var(--muted-text);
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 0.5rem;
+            border-radius: 4px;
+            display: block;
+            transition: all 0.3s;
+        }
+
+        .sidebar-list a:hover {
+            background: rgba(225, 29, 72, 0.05);
+            color: var(--primary);
+            padding-left: 1rem;
+        }
+
+        /* 专家建议卡 */
+        .expert-card {
+            background: linear-gradient(135deg, #fef2f2, #fef9f3);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin: 1.5rem 0;
+        }
+
+        .expert-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .expert-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .expert-info h4 {
+            font-size: 0.95rem;
+            color: var(--dark-text);
+            margin-bottom: 0.1rem;
+        }
+
+        .expert-info p {
+            font-size: 0.75rem;
+            color: var(--muted-text);
+        }
+
+        .expert-quote {
+            color: var(--muted-text);
+            font-style: italic;
+            border-left: 3px solid var(--primary);
+            padding-left: 1rem;
+            margin: 1rem 0;
+        }
+
+        /* 按钮 */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(225, 29, 72, 0.1);
+        }
+
+        /* FAQ */
+        .faq-item {
+            margin-bottom: 1rem;
+        }
+
+        .faq-question {
+            background: linear-gradient(135deg, #fef2f2, #fef9f3);
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--dark-text);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+            border: 1px solid var(--border);
+        }
+
+        .faq-question:hover {
+            background: rgba(225, 29, 72, 0.1);
+        }
+
+        .faq-icon {
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+
+        .faq-question.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 1rem;
+        }
+
+        .faq-answer.show {
+            max-height: 500px;
+            padding: 1rem;
+            color: var(--muted-text);
+        }
+
+        /* 页脚 */
+        footer {
+            background: var(--dark-text);
+            color: var(--white);
+            padding: 3rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: var(--primary-light);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-light);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .quick-nav {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* 动画 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .content-section {
+            animation: fadeIn 0.6s ease;
+        }
+
+        /* 返回顶部 */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            z-index: 99;
+            transition: all 0.3s;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-light);
+            transform: translateY(-4px);
+        }
+
+        .back-to-top.show {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="nav-wrapper">
+            <a href="#" class="nav-logo">
+                <div class="nav-logo-icon">❤️</div>
+                <span>HeartWise</span>
+            </a>
+            <ul class="nav-links">
+                <li><a class="active" onclick="scrollToSection('overview')">疾病概述</a></li>
+                <li><a onclick="scrollToSection('symptoms')">症状识别</a></li>
+                <li><a onclick="scrollToSection('risk')">风险因素</a></li>
+                <li><a onclick="scrollToSection('prevention')">预防保健</a></li>
+                <li><a onclick="scrollToSection('treatment')">治疗方案</a></li>
+                <li><a onclick="scrollToSection('faq')">常见问题</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 英雄区 -->
+    <div class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>❤️ 心脏健康知识库</h1>
+                <p class="hero-subtitle">了解心脏病的症状、风险因素和预防方法</p>
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="搜索相关内容...">
+                    <button class="search-btn">搜索</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 快速导航 -->
+    <div class="container">
+        <div class="quick-nav">
+            <div class="quick-card" onclick="scrollToSection('overview')">
+                <span class="quick-icon">📚</span>
+                <h3>疾病概述</h3>
+                <p>了解心脏病的基本知识</p>
+            </div>
+            <div class="quick-card" onclick="scrollToSection('symptoms')">
+                <span class="quick-icon">⚠️</span>
+                <h3>症状识别</h3>
+                <p>认识心脏病的常见症状</p>
+            </div>
+            <div class="quick-card" onclick="scrollToSection('risk')">
+                <span class="quick-icon">⚡</span>
+                <h3>危险因素</h3>
+                <p>了解增加患病风险的因素</p>
+            </div>
+            <div class="quick-card" onclick="scrollToSection('prevention')">
+                <span class="quick-icon">🏃</span>
+                <h3>预防方法</h3>
+                <p>学习心脏健康保护措施</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主内容 -->
+    <div class="container">
+        <main>
+            <!-- 左侧主内容 -->
+            <div>
+                <!-- 概述 -->
+                <div class="content-section" id="overview">
+                    <div class="section-title">
+                        <span class="section-title-icon">📚</span>
+                        疾病概述
+                    </div>
+                    <div class="subsection">
+                        <h3>什么是心脏病？</h3>
+                        <p>心脏病是指影响心脏功能的各种疾病的总称。它是全球主要死亡原因之一，每年导致超过1700万人死亡。心脏病包括冠心病、心肌梗死、心力衰竭、心律不齐等多种类型。</p>
+                        
+                        <div class="alert alert-danger">
+                            <strong>⚠️ 重要提示：</strong> 如果您出现胸痛、呼吸困难或其他严重症状，请立即拨打急救电话或前往医院就诊。
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h3>主要类型</h3>
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>疾病类型</th>
+                                    <th>描述</th>
+                                    <th>风险等级</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>冠心病</strong></td>
+                                    <td>心血管阻塞导致血流不足</td>
+                                    <td>高</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>心肌梗死</strong></td>
+                                    <td>心脏血管完全堵塞，心肌缺血</td>
+                                    <td>极高</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>心力衰竭</strong></td>
+                                    <td>心脏泵血能力减弱</td>
+                                    <td>高</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>心律不齐</strong></td>
+                                    <td>心跳节律异常</td>
+                                    <td>中等</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>瓣膜性心脏病</strong></td>
+                                    <td>心脏瓣膜功能异常</td>
+                                    <td>中等</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">1700万</div>
+                            <div class="stat-label">年死亡人数</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">17%</div>
+                            <div class="stat-label">全球死因比例</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">2.9亿</div>
+                            <div class="stat-label">患者总数</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">45岁+</div>
+                            <div class="stat-label">高危年龄</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 症状识别 -->
+                <div class="content-section" id="symptoms">
+                    <div class="section-title">
+                        <span class="section-title-icon">⚠️</span>
+                        症状识别
+                    </div>
+                    
+                    <div class="subsection">
+                        <h3>常见症状</h3>
+                        <ul class="symptom-list">
+                            <li><strong>胸痛或胸部不适：</strong>压迫感、紧绷感或烧灼感，可能放射到左肩、手臂或颈部</li>
+                            <li><strong>呼吸困难：</strong>尤其是在活动或躺平时，可能伴有劳累感</li>
+                            <li><strong>疲劳和虚弱：</strong>异常疲惫，即使休息也无法缓解</li>
+                            <li><strong>心跳加速或不规则：</strong>感觉心跳过快、过慢或不规则</li>
+                            <li><strong>头晕或晕厥：</strong>突然头晕、眼花或失去意识</li>
+                            <li><strong>恶心和出汗：</strong>尤其是冷汗，可能伴有胸痛</li>
+                            <li><strong>肿胀：</strong>腿、脚踝、腹部或颈部静脉肿胀</li>
+                        </ul>
+
+                        <div class="alert alert-warning">
+                            <strong>⚠️ 紧急症状：</strong> 如果出现严重胸痛、严重呼吸困难、失去意识或突然虚弱，请立即呼救！
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h3>性别差异</h3>
+                        <p><strong>男性症状：</strong>通常表现为胸痛或胸部压迫感，可能放射到手臂或下颌。</p>
+                        <p><strong>女性症状：</strong>可能更多表现为疲劳、呼吸困难、恶心或背痛，胸痛可能不太明显。</p>
+                    </div>
+
+                    <div class="expert-card">
+                        <div class="expert-header">
+                            <div class="expert-avatar">👨‍⚕️</div>
+                            <div class="expert-info">
+                                <h4>医学建议</h4>
+                                <p>心脏健康专家</p>
+                            </div>
+                        </div>
+                        <div class="expert-quote">
+                            "不要忽视任何可疑症状。如果症状持续超过几分钟或伴有其他症状，应立即就医检查。"
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 风险因素 -->
+                <div class="content-section" id="risk">
+                    <div class="section-title">
+                        <span class="section-title-icon">⚡</span>
+                        风险因素
+                    </div>
+
+                    <div class="subsection">
+                        <h3>可控风险因素</h3>
+                        <ul class="risk-list">
+                            <li><strong>高血压：</strong>对血管造成持续压力，易导致动脉硬化</li>
+                            <li><strong>高胆固醇：</strong>血液中胆固醇过高，增加血管堵塞风险</li>
+                            <li><strong>吸烟：</strong>香烟烟雾损伤血管内膜，加速动脉硬化</li>
+                            <li><strong>肥胖：</strong>增加心脏负担，易导致高血压和糖尿病</li>
+                            <li><strong>糖尿病：</strong>高血糖损伤血管，增加心脏病风险</li>
+                            <li><strong>缺乏运动：</strong>心肺功能下降，增加患病风险</li>
+                            <li><strong>不健康饮食：</strong>高盐、高脂肪、高糖饮食加重心脏负担</li>
+                            <li><strong>压力和焦虑：</strong>长期心理压力升高血压和心率</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <h3>不可控风险因素</h3>
+                        <ul class="risk-list">
+                            <li><strong>年龄：</strong>45岁以上男性和55岁以上女性风险增加</li>
+                            <li><strong>性别：</strong>男性患病风险通常高于女性</li>
+                            <li><strong>家族史：</strong>直系亲属患心脏病风险增加</li>
+                            <li><strong>种族和民族：</strong>某些群体心脏病患病率更高</li>
+                        </ul>
+                    </div>
+
+                    <div class="alert alert-success">
+                        <strong>✓ 好消息：</strong> 许多风险因素是可以控制的。改变生活方式可以显著降低患病风险。
+                    </div>
+                </div>
+
+                <!-- 预防保健 -->
+                <div class="content-section" id="prevention">
+                    <div class="section-title">
+                        <span class="section-title-icon">🏃</span>
+                        预防保健
+                    </div>
+
+                    <div class="subsection">
+                        <h3>生活方式改变</h3>
+                        <ul class="prevention-list">
+                            <li><strong>规律运动：</strong>每周至少150分钟中等强度有氧运动（如快走、慢跑、游泳）</li>
+                            <li><strong>健康饮食：</strong>多吃蔬菜、水果、全谷物、鱼和瘦肉，减少盐和糖的摄入</li>
+                            <li><strong>保持健康体重：</strong>BMI保持在18.5-24.9之间</li>
+                            <li><strong>戒烟：</strong>立即停止吸烟，避免二手烟</li>
+                            <li><strong>限制酒精：</strong>男性每天不超过2杯，女性不超过1杯</li>
+                            <li><strong>管理压力：</strong>通过冥想、瑜伽或其他放松技巧减轻压力</li>
+                            <li><strong>充足睡眠：</strong>每晚7-9小时的优质睡眠</li>
+                            <li><strong>定期体检：</strong>监测血压、胆固醇和血糖水平</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <h3>推荐食物</h3>
+                        <p>🥗 <strong>蔬菜和水果：</strong>深色蔬菜（菠菜、花椰菜）、浆果、橙子等</p>
+                        <p>🐟 <strong>鱼和海产品：</strong>富含Omega-3脂肪酸，有益心脏健康</p>
+                        <p>🥜 <strong>坚果和种子：</strong>杏仁、核桃、亚麻籽等</p>
+                        <p>🌾 <strong>全谷物：</strong>燕麦、糙米、全麦面包</p>
+                        <p>🫘 <strong>豆类：</strong>扁豆、黑豆、鹰嘴豆</p>
+                        <p>🫒 <strong>健康油脂：</strong>橄榄油、亚麻籽油</p>
+                    </div>
+
+                    <div class="subsection">
+                        <h3>应避免食物</h3>
+                        <p>❌ <strong>高脂肪肉类：</strong>红肉、加工肉类、肥肉</p>
+                        <p>❌ <strong>高盐食品：</strong>腌制食品、罐头食品、快餐</p>
+                        <p>❌ <strong>高糖食品：</strong>甜饮料、甜点、糖果</p>
+                        <p>❌ <strong>反式脂肪：</strong>油炸食品、烘焙食品</p>
+                    </div>
+                </div>
+
+                <!-- 治疗方案 -->
+                <div class="content-section" id="treatment">
+                    <div class="section-title">
+                        <span class="section-title-icon">💊</span>
+                        治疗方案
+                    </div>
+
+                    <div class="subsection">
+                        <h3>诊断方法</h3>
+                        <ul class="treatment-list">
+                            <li><strong>心电图(ECG/EKG)：</strong>记录心脏的电活动</li>
+                            <li><strong>超声心动图：</strong>使用超声波查看心脏结构和功能</li>
+                            <li><strong>应力测试：</strong>在运动或药物刺激下监测心脏反应</li>
+                            <li><strong>血管造影：</strong>通过导管注入染料查看血管状况</li>
+                            <li><strong>CT或MRI扫描：</strong>获取心脏的详细图像</li>
+                            <li><strong>血液检查：</strong>检测心脏标志物和胆固醇水平</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <h3>治疗方法</h3>
+                        <ul class="treatment-list">
+                            <li><strong>药物治疗：</strong>阿司匹林、β受体阻滞剂、ACE抑制剂、他汀类药物等</li>
+                            <li><strong>血管成形术：</strong>通过导管扩张狭窄的血管</li>
+                            <li><strong>支架植入：</strong>放置小管支撑血管保持通畅</li>
+                            <li><strong>搭桥手术：</strong>用健康血管绕过阻塞部位</li>
+                            <li><strong>心脏移植：</strong>对于严重心力衰竭患者</li>
+                            <li><strong>心脏康复程序：</strong>通过运动、饮食和心理咨询恢复</li>
+                        </ul>
+                    </div>
+
+                    <div class="alert alert-danger">
+                        <strong>重要：</strong> 治疗方案应由医生根据具体情况制定。不要自行停用或改变处方药物。
+                    </div>
+                </div>
+
+                <!-- FAQ -->
+                <div class="content-section" id="faq">
+                    <div class="section-title">
+                        <span class="section-title-icon">❓</span>
+                        常见问题
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>心脏病可以预防吗？</span>
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            是的，许多心脏病可以通过改变生活方式和管理风险因素来预防或延迟。坚持健康饮食、定期运动、戒烟、管理压力和定期体检都能显著降低风险。
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>年轻人会患心脏病吗？</span>
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            虽然心脏病在年长者中更常见，但年轻人也可能患病，尤其是有风险因素或家族史的人。不健康的生活方式、吸烟和压力都可能增加年轻人的风险。
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>心脏病患者可以运动吗？</span>
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            是的，运动对心脏病患者有益，但应在医生指导下进行。心脏康复程序通常包括有针对性的运动，可以改善心脏功能和生活质量。
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>高血压和高胆固醇会导致心脏病吗？</span>
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            是的，这两个都是主要风险因素。高血压使心脏更努力地工作，高胆固醇导致动脉堵塞。通过药物和生活方式改变可以有效控制这两个因素。
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>我应该多久检查一次心脏？</span>
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            建议40岁以上的人每年检查一次。如果有风险因素，应更频繁地检查。与医生讨论最合适的检查频率。
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>心脏病可以治愈吗？</span>
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            某些类型的心脏病（如由感染引起）可能可以治愈。但大多数心脏病是慢性疾病，需要长期管理。早期诊断和及时治疗可以有效控制症状并改善生活质量。
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧栏 -->
+            <aside class="sidebar">
+                <!-- 快速导航 -->
+                <div class="sidebar-card">
+                    <div class="sidebar-title">📖 内容导航</div>
+                    <ul class="sidebar-list">
+                        <li><a onclick="scrollToSection('overview')">疾病概述</a></li>
+                        <li><a onclick="scrollToSection('symptoms')">症状识别</a></li>
+                        <li><a onclick="scrollToSection('risk')">风险因素</a></li>
+                        <li><a onclick="scrollToSection('prevention')">预防保健</a></li>
+                        <li><a onclick="scrollToSection('treatment')">治疗方案</a></li>
+                        <li><a onclick="scrollToSection('faq')">常见问题</a></li>
+                    </ul>
+                </div>
+
+                <!-- 应急指南 -->
+                <div class="sidebar-card">
+                    <div class="sidebar-title">🚨 应急指南</div>
+                    <div style="background: rgba(220, 38, 38, 0.05); padding: 1rem; border-radius: 8px; border-left: 3px solid var(--danger);">
+                        <p style="font-weight: 600; color: var(--danger); margin-bottom: 0.5rem;">心脏病发作症状：</p>
+                        <ul style="font-size: 0.85rem; color: var(--muted-text); list-style-position: inside;">
+                            <li>胸痛或压迫感</li>
+                            <li>手臂、颈部疼痛</li>
+                            <li>呼吸困难</li>
+                            <li>冷汗、恶心</li>
+                        </ul>
+                        <p style="margin-top: 1rem; font-weight: 600; color: var(--danger);">立即拨打 120!</p>
+                    </div>
+                </div>
+
+                <!-- 健康指标 -->
+                <div class="sidebar-card">
+                    <div class="sidebar-title">📊 关键指标</div>
+                    <div style="display: grid; gap: 0.75rem; font-size: 0.85rem;">
+                        <div style="padding: 0.75rem; background: var(--light-bg); border-radius: 6px;">
+                            <p style="color: var(--muted-text); margin-bottom: 0.25rem;">✓ 正常血压</p>
+                            <p style="font-weight: 600;">≤ 120/80 mmHg</p>
+                        </div>
+                        <div style="padding: 0.75rem; background: var(--light-bg); border-radius: 6px;">
+                            <p style="color: var(--muted-text); margin-bottom: 0.25rem;">✓ 正常胆固醇</p>
+                            <p style="font-weight: 600;">≤ 200 mg/dL</p>
+                        </div>
+                        <div style="padding: 0.75rem; background: var(--light-bg); border-radius: 6px;">
+                            <p style="color: var(--muted-text); margin-bottom: 0.25rem;">✓ 正常血糖</p>
+                            <p style="font-weight: 600;">70-100 mg/dL(空腹)</p>
+                        </div>
+                        <div style="padding: 0.75rem; background: var(--light-bg); border-radius: 6px;">
+                            <p style="color: var(--muted-text); margin-bottom: 0.25rem;">✓ 健康心率</p>
+                            <p style="font-weight: 600;">60-100 次/分钟</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 资源链接 -->
+                <div class="sidebar-card">
+                    <div class="sidebar-title">🔗 有用资源</div>
+                    <ul class="sidebar-list">
+                        <li><a href="#">世界心脏基金会</a></li>
+                        <li><a href="#">心脏病患者支持群组</a></li>
+                        <li><a href="#">心脏健身计划</a></li>
+                        <li><a href="#">营养咨询服务</a></li>
+                        <li><a href="#">心脏康复中心</a></li>
+                    </ul>
+                </div>
+
+                <!-- 免责声明 -->
+                <div class="sidebar-card" style="background: rgba(245, 158, 11, 0.05); border-left: 3px solid var(--warning);">
+                    <div class="sidebar-title">⚠️ 免责声明</div>
+                    <p style="font-size: 0.8rem; color: var(--muted-text);">
+                        本网站提供的信息仅供教育和参考之用，不应视为医疗建议。如有任何健康问题，请咨询医疗专业人士。
+                    </p>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>关于我们</h4>
+                    <ul>
+                        <li><a href="#">关于本平台</a></li>
+                        <li><a href="#">医学顾问</a></li>
+                        <li><a href="#">联系我们</a></li>
+                        <li><a href="#">合作机构</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>学习资源</h4>
+                    <ul>
+                        <li><a href="#">心脏病介绍</a></li>
+                        <li><a href="#">症状检查表</a></li>
+                        <li><a href="#">治疗指南</a></li>
+                        <li><a href="#">生活方式建议</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>求助信息</h4>
+                    <ul>
+                        <li><a href="#">医生查询</a></li>
+                        <li><a href="#">医院导航</a></li>
+                        <li><a href="#">紧急服务</a></li>
+                        <li><a href="#">心理咨询</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 HeartWise 心脏健康知识库。版权所有。| <a href="#" style="color: var(--primary-light);">隐私政策</a> | <a href="#" style="color: var(--primary-light);">使用条款</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <div class="back-to-top" id="backToTop" onclick="scrollToTop()">↑</div>
+
+    <script>
+        // 返回顶部按钮
+        const backToTopBtn = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 平滑滚动到指定区域
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+                // 更新导航栏活动状态
+                document.querySelectorAll('.nav-links a').forEach(link => {
+                    link.classList.remove('active');
+                });
+                event.target.classList.add('active');
+            }
+        }
+
+        // FAQ 折叠/展开
+        function toggleFAQ(element) {
+            const question = element;
+            const answer = question.nextElementSibling;
+            
+            question.classList.toggle('active');
+            
+            if (answer.classList.contains('show')) {
+                answer.classList.remove('show');
+            } else {
+                answer.classList.add('show');
+            }
+        }
+
+        // 搜索功能
+        document.querySelector('.search-btn').addEventListener('click', () => {
+            const searchTerm = document.querySelector('.search-input').value;
+            if (searchTerm) {
+                console.log('搜索：', searchTerm);
+                alert('搜索功能：搜索"' + searchTerm + '"');
+            }
+        });
+
+        document.querySelector('.search-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                document.querySelector('.search-btn').click();
+            }
+        });
+
+        // 导航链接滚动时更新活动状态
+        window.addEventListener('scroll', () => {
+            const sections = ['overview', 'symptoms', 'risk', 'prevention', 'treatment', 'faq'];
+            let currentSection = 'overview';
+
+            sections.forEach(sectionId => {
+                const element = document.getElementById(sectionId);
+                if (element && element.offsetTop <= window.pageYOffset + 200) {
+                    currentSection = sectionId;
+                }
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.textContent.includes(
+                    currentSection === 'overview' ? '疾病概述' :
+                    currentSection === 'symptoms' ? '症状识别' :
+                    currentSection === 'risk' ? '风险因素' :
+                    currentSection === 'prevention' ? '预防保健' :
+                    currentSection === 'treatment' ? '治疗方案' :
+                    '常见问题'
+                )) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
